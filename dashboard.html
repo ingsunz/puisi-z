@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Puisi — Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div id="authBox" class="card auth-card">
+      <h2>Masuk Dashboard</h2>
+      <p>Gunakan PIN/password untuk mengunci dashboard pribadi.</p>
+      <input id="pinInput" placeholder="Masukkan PIN (4-12 digit)" />
+      <div style="margin-top:.6rem;display:flex;gap:.6rem">
+        <button id="loginBtn" class="btn">Login</button>
+        <button id="setPinBtn" class="btn ghost">Set PIN Baru</button>
+      </div>
+      <small id="authMsg" class="muted"></small>
+    </div>
+
+    <div id="dash" class="card dashboard" style="display:none">
+      <header style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Dashboard Puisi</h2>
+        <div>
+          <button id="logoutBtn" class="btn ghost">Logout</button>
+        </div>
+      </header>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="edit">Edit & Tambah</button>
+        <button class="tab" data-tab="list">Daftar Puisi</button>
+      </div>
+
+      <section id="edit" class="tab-content">
+        <label>Judul</label>
+        <input id="title" />
+        <label>Kategori</label>
+        <input id="category" placeholder="mis. romantis, gelap, santai" />
+        <label>Isi Puisi</label>
+        <textarea id="content" rows="8"></textarea>
+        <label>Foto Penulis (upload dari perangkat)</label>
+        <input id="photo" type="file" accept="image/*" />
+        <div id="photoPreview" class="photo-preview" style="display:none"></div>
+
+        <div style="margin-top:10px;display:flex;gap:.6rem">
+          <button id="saveBtn" class="btn">Simpan Puisi</button>
+          <button id="clearAll" class="btn ghost">Hapus Semua (local)</button>
+        </div>
+      </section>
+
+      <section id="list" class="tab-content" style="display:none">
+        <div id="poemAdminList">Memuat...</div>
+      </section>
+
+      <small class="muted">Data tersimpan di browser (localStorage). Hanya dapat diakses di perangkat ini saat masuk.</small>
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
